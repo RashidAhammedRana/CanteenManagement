@@ -1,0 +1,486 @@
+﻿@{
+    ViewData["Title"] = "Canteen Dashboard";
+
+    var userName = User.Identity?.Name ?? "Guest";
+    var hour = DateTime.Now.Hour;
+
+    var greeting = hour < 12 ? "Good Morning"
+        : hour < 18 ? "Good Afternoon"
+        : "Good Evening";
+}
+
+
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100%;
+    }
+
+    body {
+        background: #f4f7f5;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #243b35;
+        overflow-x: hidden;
+    }
+
+    a {
+        text-decoration: none !important;
+    }
+
+    .canteen-dashboard {
+        width: 100%;
+        padding: 12px 15px 25px;
+    }
+
+    /* HEADER */
+
+    .cd-header {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(115deg, #123c32, #087f5b 60%, #16a085);
+        border-radius: 15px;
+        padding: 25px 28px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 7px 22px rgba(18,60,50,.15);
+        margin-bottom: 22px;
+    }
+
+        .cd-header::before {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: 100px;
+            top: -150px;
+        }
+
+        .cd-header::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: rgba(255,255,255,.06);
+            border-radius: 50%;
+            right: -40px;
+            bottom: -120px;
+        }
+
+    .cd-header-content,
+    .cd-profile {
+        position: relative;
+        z-index: 1;
+    }
+
+    .cd-eyebrow {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #a7f3d0;
+        margin-bottom: 6px;
+    }
+
+    .cd-header h1 {
+        font-size: 29px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .cd-header p {
+        color: #d1fae5;
+        font-size: 12px;
+        margin: 6px 0 0;
+    }
+
+    .cd-profile {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 9px 14px;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.16);
+        border-radius: 10px;
+    }
+
+    .cd-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #d1fae5;
+        color: #087f5b;
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .cd-profile small {
+        display: block;
+        font-size: 10px;
+        color: #bbf7d0;
+    }
+
+    .cd-profile strong {
+        display: block;
+        font-size: 13px;
+        color: white;
+        margin-top: 3px;
+    }
+
+    /* SECTION HEADING */
+
+    .cd-section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 2px 15px;
+    }
+
+    .cd-heading-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .cd-heading-line {
+        width: 4px;
+        height: 35px;
+        background: #10a477;
+        border-radius: 5px;
+    }
+
+    .cd-section-heading h3 {
+        font-size: 20px;
+        font-weight: 800;
+        margin: 0;
+        color: #193e32;
+    }
+
+    .cd-section-heading p {
+        font-size: 11px;
+        color: #899a93;
+        margin: 3px 0 0;
+    }
+
+    .cd-count {
+        background: #e0f5ec;
+        color: #087f5b;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 7px 13px;
+        border-radius: 7px;
+    }
+
+    /* MODULE GRID */
+
+    .cd-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .cd-card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-height: 125px;
+        padding: 18px;
+        background: white;
+        border: 1px solid #e7eee9;
+        border-radius: 13px;
+        overflow: hidden;
+        transition: all .28s ease;
+        box-shadow: 0 3px 12px rgba(27,52,40,.045);
+    }
+
+        .cd-card::after {
+            content: "";
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            right: -30px;
+            bottom: -38px;
+            background: var(--soft);
+            opacity: .7;
+            transition: .3s;
+        }
+
+        .cd-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 25px rgba(27,52,40,.11);
+        }
+
+            .cd-card:hover::after {
+                transform: scale(1.7);
+            }
+
+    .cd-icon {
+        position: relative;
+        z-index: 1;
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        border-radius: 14px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: var(--soft);
+        color: var(--accent);
+        font-size: 26px;
+        transition: .3s;
+    }
+
+    .cd-card:hover .cd-icon {
+        transform: rotate(-7deg) scale(1.07);
+    }
+
+    .cd-card-content {
+        flex: 1;
+        min-width: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+        .cd-card-content h4 {
+            color: #253e33;
+            font-size: 16px;
+            font-weight: 750;
+            margin: 0 0 5px;
+        }
+
+        .cd-card-content p {
+            color: #899a92;
+            font-size: 11px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+    .cd-arrow {
+        position: relative;
+        z-index: 1;
+        width: 29px;
+        height: 29px;
+        min-width: 29px;
+        border-radius: 50%;
+        background: #f1f6f3;
+        color: #87998f;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 19px;
+        transition: .25s;
+    }
+
+    .cd-card:hover .cd-arrow {
+        background: var(--accent);
+        color: white;
+        transform: translateX(3px);
+    }
+
+    /* CARD COLORS */
+
+    .cd-food {
+        --accent: #e58b25;
+        --soft: #fff2df;
+    }
+
+    .cd-sales {
+        --accent: #159b70;
+        --soft: #e5f7ee;
+    }
+
+    .cd-inventory {
+        --accent: #2876ce;
+        --soft: #e7f1ff;
+    }
+
+    .cd-customer {
+        --accent: #8864c9;
+        --soft: #f0eaff;
+    }
+
+    .cd-employee {
+        --accent: #d65c83;
+        --soft: #fcebf1;
+    }
+
+    .cd-finance {
+        --accent: #07979c;
+        --soft: #e3f5f5;
+    }
+</style>
+
+<!-- MAIN DASHBOARD -->
+
+<div class="canteen-dashboard">
+
+    <!-- HEADER -->
+
+    <div class="cd-header">
+
+        <div class="cd-header-content">
+
+            <div class="cd-eyebrow">
+                CANTEEN MANAGEMENT SYSTEM
+            </div>
+
+            <h1>🍽 Canteen Dashboard</h1>
+
+            <p>
+                Smart Food Service & Canteen Management Portal
+            </p>
+
+        </div>
+
+        <div class="cd-profile">
+
+            <div class="cd-avatar">👤</div>
+
+            <div>
+                <small>@greeting</small>
+                <strong>@userName</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODULE SECTION HEADING -->
+
+    <div class="cd-section-heading">
+
+        <div class="cd-heading-left">
+
+            <div class="cd-heading-line"></div>
+
+            <div>
+                <h3>Canteen Management</h3>
+                <p>Select a module to manage your canteen operations</p>
+            </div>
+
+        </div>
+
+        <div class="cd-count">
+            06 MODULES
+        </div>
+
+    </div>
+
+
+    <!-- MODULE CARDS -->
+
+    <div class="cd-grid">
+
+        <!-- FOOD MENU -->
+
+        <a href="#" class="cd-card cd-food">
+
+            <div class="cd-icon">🍔</div>
+
+            <div class="cd-card-content">
+                <h4>Food & Menu</h4>
+                <p>Manage food items, categories, prices and daily menus</p>
+            </div>
+
+            <div class="cd-arrow">›</div>
+
+        </a>
+
+
+        <!-- SALES & BILLING -->
+
+        <a href="#" class="cd-card cd-sales">
+
+            <div class="cd-icon">🧾</div>
+
+            <div class="cd-card-content">
+                <h4>Sales & Billing</h4>
+                <p>Daily sales, customer orders and invoice management</p>
+            </div>
+
+            <div class="cd-arrow">›</div>
+
+        </a>
+
+
+        <!-- INVENTORY -->
+
+        <a href="#" class="cd-card cd-inventory">
+
+            <div class="cd-icon">📦</div>
+
+            <div class="cd-card-content">
+                <h4>Inventory & Stock</h4>
+                <p>Raw materials, stock movement and purchase tracking</p>
+            </div>
+
+            <div class="cd-arrow">›</div>
+
+        </a>
+
+
+        <!-- CUSTOMER -->
+
+        <a href="#" class="cd-card cd-customer">
+
+            <div class="cd-icon">👥</div>
+
+            <div class="cd-card-content">
+                <h4>Customer Management</h4>
+                <p>Customer profiles, credit balance and payment history</p>
+            </div>
+
+            <div class="cd-arrow">›</div>
+
+        </a>
+
+
+        <!-- EMPLOYEE MEAL -->
+
+        <a href="#" class="cd-card cd-employee">
+
+            <div class="cd-icon">🧑‍🍳</div>
+
+            <div class="cd-card-content">
+                <h4>Employee Meals</h4>
+                <p>Staff meal records, meal plans and consumption tracking</p>
+            </div>
+
+            <div class="cd-arrow">›</div>
+
+        </a>
+
+
+        <!-- ACCOUNTS -->
+
+        <a href="#" class="cd-card cd-finance">
+
+            <div class="cd-icon">💰</div>
+
+            <div class="cd-card-content">
+                <h4>Accounts & Finance</h4>
+                <p>Income, expenses, payments and financial summaries</p>
+            </div>
+
+            <div class="cd-arrow">›</div>
+
+        </a>
+
+    </div>
+
