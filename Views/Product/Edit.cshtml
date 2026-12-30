@@ -1,0 +1,266 @@
+﻿@model CMS.Models.TblProduct
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Edit Product</h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Edit" method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input asp-for="Id" type="hidden" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- SKU -->
+                            <div class="col-md-6">
+
+                                <label asp-for="Sku" class="form-label">
+                                    SKU <span class="text-danger">*</span>
+                                </label>
+
+                                <input asp-for="Sku"
+                                       class="form-control"
+                                       placeholder="Enter product SKU" />
+
+                                <span asp-validation-for="Sku"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Product Name -->
+                            <div class="col-md-6">
+
+                                <label asp-for="Name" class="form-label">
+                                    Product Name <span class="text-danger">*</span>
+                                </label>
+
+                                <input asp-for="Name"
+                                       class="form-control"
+                                       placeholder="Enter product name" />
+
+                                <span asp-validation-for="Name"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Category -->
+                            <div class="col-md-6">
+
+                                <label asp-for="CategoryId" class="form-label">
+                                    Category <span class="text-danger">*</span>
+                                </label>
+
+                                <select asp-for="CategoryId"
+                                        asp-items="ViewBag.Categories"
+                                        class="form-select">
+                                    <option value="">-- Select Category --</option>
+                                </select>
+
+                                <span asp-validation-for="CategoryId"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Unit -->
+                            <div class="col-md-6">
+
+                                <label asp-for="UnitId" class="form-label">
+                                    Unit <span class="text-danger">*</span>
+                                </label>
+
+                                <select asp-for="UnitId"
+                                        asp-items="ViewBag.Units"
+                                        class="form-select">
+                                    <option value="">-- Select Unit --</option>
+                                </select>
+
+                                <span asp-validation-for="UnitId"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Unit Price -->
+                            <div class="col-md-6">
+
+                                <label asp-for="UnitPrice" class="form-label">
+                                    Unit Price <span class="text-danger">*</span>
+                                </label>
+
+                                <input asp-for="UnitPrice"
+                                       type="number"
+                                       step="0.01"
+                                       min="0"
+                                       class="form-control"
+                                       placeholder="Enter unit price" />
+
+                                <span asp-validation-for="UnitPrice"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Has Barcode -->
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Has Barcode?
+                                </label>
+
+                                <div class="form-check form-switch mt-2">
+                                    <input type="checkbox"
+                                           id="HasBarcode"
+                                           name="HasBarcode"
+                                           value="true"
+                                           class="form-check-input custom-success-switch"
+                                           role="switch"
+                                           checked="@(Model?.HasBarcode == true)"
+                                           onchange="updateSwitchColor(this)"
+                                           style="width:45px;height:23px;cursor:pointer;" />
+                                    <input type="hidden" name="HasBarcode" value="false" />
+                                    <label class="form-check-label ms-2"
+                                           for="HasBarcode">
+                                        Barcode Item
+                                    </label>
+
+                                </div>
+
+                                <small class="text-muted">
+                                    ON = Packet item, OFF = Manual quantity item.
+                                </small>
+
+                            </div>
+
+                            <!-- Track Stock -->
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Track Stock?
+                                </label>
+
+                                <div class="form-check form-switch mt-2">
+                                    <input type="checkbox"
+                                           id="TrackStock"
+                                           name="TrackStock"
+                                           value="true"
+                                           class="form-check-input custom-success-switch"
+                                           role="switch"
+                                           checked="@(Model?.TrackStock == true)"
+                                           onchange="updateSwitchColor(this)"
+                                           style="width:45px;height:23px;cursor:pointer;" />
+                                    <input type="hidden" name="TrackStock" value="false" />
+                                    <label class="form-check-label ms-2"
+                                           for="TrackStock">
+                                        Inventory Tracking
+                                    </label>
+
+                                </div>
+
+                                <small class="text-muted">
+                                    ON = Inventory will be tracked.
+                                </small>
+
+                            </div>
+
+                            <!-- Is Active -->
+                            <div class="col-md-6">
+
+                                <label class="form-label">Is Active?</label>
+
+                                <div class="form-check form-switch mt-2">
+
+                                    <input type="checkbox"
+                                           id="IsActive"
+                                           name="IsActive"
+                                           value="true"
+                                           class="form-check-input custom-success-switch"
+                                           role="switch"
+                                           checked="@(Model?.IsActive == true)"
+                                           onchange="updateSwitchColor(this)"
+                                           style="width:45px;height:23px;cursor:pointer;" />
+
+                                    <input type="hidden" name="IsActive" value="false" />
+
+                                    <label class="form-check-label ms-2" for="IsActive">
+                                        Active Product
+                                    </label>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex justify-content-between mt-4">
+
+                            <a asp-action="ProductList"
+                               class="btn btn-outline-secondary">
+                                ← Back
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-success px-4">
+                                Update Product
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .custom-success-switch:checked {
+        background-color: #198754 !important;
+        border-color: #198754 !important;
+    }
+
+    .custom-success-switch:focus {
+        box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.25);
+    }
+</style>
+
+<script>
+
+    function updateSwitchColor(element) {
+        element.classList.toggle('bg-success', element.checked);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        document.querySelectorAll(".custom-success-switch").forEach(function (item) {
+            updateSwitchColor(item);
+        });
+
+    });
+
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
