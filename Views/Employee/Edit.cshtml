@@ -1,0 +1,214 @@
+﻿@model CMS.Models.TblEmployee
+
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<style>
+    .custom-success-switch:checked {
+        background-color: #198754 !important;
+        border-color: #198754 !important;
+    }
+
+    .custom-success-switch:focus {
+        box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.25);
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Edit Employee</h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Edit" method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- Employee Code -->
+                            <div class="col-md-6">
+
+                                <label asp-for="EmployeeCode" class="form-label">
+                                    Employee Code
+                                </label>
+
+                                <input asp-for="EmployeeCode"
+                                       class="form-control"
+                                       placeholder="Enter employee code" />
+
+                                <span asp-validation-for="EmployeeCode"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Full Name -->
+                            <div class="col-md-6">
+
+                                <label asp-for="FullName" class="form-label">
+                                    Full Name <span class="text-danger">*</span>
+                                </label>
+
+                                <input asp-for="FullName"
+                                       class="form-control"
+                                       placeholder="Enter employee full name" />
+
+                                <span asp-validation-for="FullName"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Department -->
+                            <div class="col-md-6">
+
+                                <label asp-for="DepartmentId" class="form-label">
+                                    Department
+                                </label>
+
+                                <select asp-for="DepartmentId"
+                                        asp-items="ViewBag.Departments"
+                                        class="form-select">
+
+                                    <option value="">
+                                        -- Select Department --
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="DepartmentId"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Designation -->
+                            <div class="col-md-6">
+
+                                <label asp-for="Designation" class="form-label">
+                                    Designation
+                                </label>
+
+                                <input asp-for="Designation"
+                                       class="form-control"
+                                       placeholder="Enter designation" />
+
+                                <span asp-validation-for="Designation"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="col-md-6">
+
+                                <label asp-for="Phone" class="form-label">
+                                    Phone
+                                </label>
+
+                                <input asp-for="Phone"
+                                       class="form-control"
+                                       placeholder="Enter phone number" />
+
+                                <span asp-validation-for="Phone"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Is Active -->
+                            <div class="col-md-6">
+
+                                <label class="form-label">
+                                    Is Active?
+                                </label>
+
+                                <div class="form-check form-switch mt-2">
+
+                                    <input type="checkbox"
+                                           id="IsActive"
+                                           name="IsActive"
+                                           value="true"
+                                           class="form-check-input custom-success-switch"
+                                           role="switch"
+                                           checked="@(Model.IsActive)"
+                                           onchange="updateSwitchColor(this)"
+                                           style="width:45px;height:23px;cursor:pointer;" />
+
+                                    <input type="hidden"
+                                           name="IsActive"
+                                           value="false" />
+
+                                    <label class="form-check-label ms-2"
+                                           for="IsActive">
+                                        Active Employee
+                                    </label>
+
+                                </div>
+
+                                <small class="text-muted">
+                                    ON = Active, OFF = Inactive.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex justify-content-between mt-4">
+
+                            <a asp-action="EmployeeList"
+                               class="btn btn-outline-secondary">
+                                ← Back
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-success px-4">
+                                Update Employee
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    function updateSwitchColor(element) {
+        element.classList.toggle('bg-success', element.checked);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        document.querySelectorAll(".custom-success-switch")
+            .forEach(function (item) {
+                updateSwitchColor(item);
+            });
+
+    });
+
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
